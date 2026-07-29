@@ -1,0 +1,89 @@
+/**
+ * Smart Calculator Pro - Responsive Breakpoints & Mobile Optimization
+ */
+
+/* Mobile Layout (< 768px) */
+@media screen and (max-width: 767px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60px 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: 60px;
+    left: -100%;
+    width: 260px;
+    height: calc(100vh - 60px);
+    z-index: 99;
+    box-shadow: var(--shadow-lg);
+    transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .app-sidebar.mobile-open {
+    left: 0;
+  }
+
+  .app-header {
+    padding: 0 1rem;
+  }
+
+  .header-title {
+    font-size: 1.05rem;
+  }
+
+  .app-main {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+
+/* Tablet Layout (768px - 1024px) */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .app-container {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .app-container .brand-name,
+  .app-container .nav-text,
+  .app-container .sidebar-footer-info {
+    display: none;
+  }
+
+  .app-main {
+    padding: 1.5rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Reduced Motion Preference Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

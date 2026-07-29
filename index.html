@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Calculator Pro - Production ready high-performance web calculator with multi-theme support and modular design.">
+  <meta name="theme-color" content="#6366f1">
+  <title>Smart Calculator Pro</title>
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Modular CSS Architecture -->
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Animated Background Canvas -->
+  <div class="app-background-canvas" aria-hidden="true">
+    <div class="mesh-ball mesh-ball-1 animate-mesh-1"></div>
+    <div class="mesh-ball mesh-ball-2 animate-mesh-2"></div>
+    <div class="mesh-ball mesh-ball-3 animate-mesh-1"></div>
+  </div>
+
+  <!-- Main App Shell Container -->
+  <div class="app-container" id="appRoot">
+
+    <!-- Navigation Sidebar -->
+    <aside class="app-sidebar" aria-label="Main Navigation">
+      <div class="brand-container">
+        <div class="brand-logo" id="appLogo">∑</div>
+        <div class="brand-name">SmartCalc <span style="color: var(--accent-primary); font-size: 0.8em;">PRO</span></div>
+      </div>
+
+      <nav>
+        <ul class="nav-menu" role="menu">
+          <li class="nav-item active" data-mode="dashboard" role="none">
+            <a href="#dashboard" role="menuitem" id="navDashboard">
+              <i class="fa-solid fa-chart-pie nav-icon" aria-hidden="true"></i>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item" data-mode="standard" role="none">
+            <a href="#standard" role="menuitem" id="navStandard">
+              <i class="fa-solid fa-calculator nav-icon" aria-hidden="true"></i>
+              <span class="nav-text">Standard Calc</span>
+            </a>
+          </li>
+          <li class="nav-item" data-mode="scientific" role="none">
+            <a href="#scientific" role="menuitem" id="navScientific">
+              <i class="fa-solid fa-flask nav-icon" aria-hidden="true"></i>
+              <span class="nav-text">Scientific</span>
+            </a>
+          </li>
+          <li class="nav-item" data-mode="converter" role="none">
+            <a href="#converter" role="menuitem" id="navConverter">
+              <i class="fa-solid fa-arrow-right-arrow-left nav-icon" aria-hidden="true"></i>
+              <span class="nav-text">Unit Converter</span>
+            </a>
+          </li>
+          <li class="nav-item" data-mode="history" role="none">
+            <a href="#history" role="menuitem" id="navHistory">
+              <i class="fa-solid fa-clock-rotate-left nav-icon" aria-hidden="true"></i>
+              <span class="nav-text">History Log</span>
+            </a>
+          </li>
+          <li class="nav-item" data-mode="settings" role="none">
+            <a href="#settings" role="menuitem" id="navSettings">
+              <i class="fa-solid fa-gear nav-icon" aria-hidden="true"></i>
+              <span class="nav-text">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle Sidebar Navigation">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <h1 class="header-title" id="pageTitle">
+          Dashboard <span class="badge">PRO</span>
+        </h1>
+      </div>
+
+      <div class="header-right">
+        <!-- Theme Selector Dropdown -->
+        <select class="theme-selector-dropdown" id="themeSelect" aria-label="Select Color Theme">
+          <option value="dark">🌙 Dark Glass</option>
+          <option value="light">☀️ Light Glass</option>
+          <option value="neon">⚡ Neon Cyberpunk</option>
+          <option value="midnight">🕶️ Midnight OLED</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Main Views Area -->
+    <main class="app-main" id="mainContent">
+
+      <!-- View 1: Dashboard -->
+      <section class="view-section active-view" id="viewDashboard">
+        <div class="dashboard-grid">
+
+          <!-- Dashboard Card 1: Quick Calculator Entry -->
+          <article class="glass-panel dashboard-card animate-fade-in delay-1">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fa-solid fa-calculator card-icon"></i> Standard Engine
+              </h2>
+              <span class="status-dot animate-pulse"></span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">High-precision arithmetic calculator with memory registers.</p>
+            <button class="action-card-btn" id="quickLaunchStandard">
+              <i class="fa-solid fa-play"></i> Open Standard Calc
+            </button>
+          </article>
+
+          <!-- Dashboard Card 2: Scientific Entry -->
+          <article class="glass-panel dashboard-card animate-fade-in delay-2">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fa-solid fa-flask card-icon"></i> Scientific Engine
+              </h2>
+              <span class="status-dot animate-pulse"></span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Trigonometric, logarithmic, powers, and constants engine.</p>
+            <button class="action-card-btn" id="quickLaunchScientific">
+              <i class="fa-solid fa-atom"></i> Open Scientific Calc
+            </button>
+          </article>
+
+          <!-- Dashboard Card 3: Converter Entry -->
+          <article class="glass-panel dashboard-card animate-fade-in delay-3">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fa-solid fa-arrow-right-arrow-left card-icon"></i> Unit Converter
+              </h2>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Multi-category conversion for length, mass, temperature & currency.</p>
+            <button class="action-card-btn" id="quickLaunchConverter">
+              <i class="fa-solid fa-scale-balanced"></i> Open Converter
+            </button>
+          </article>
+
+          <!-- Dashboard Card 4: Recent History Stack -->
+          <article class="glass-panel dashboard-card animate-fade-in delay-4" style="grid-column: 1 / -1;">
+            <div class="card-header">
+              <h2 class="card-title">
+                <i class="fa-solid fa-clock-rotate-left card-icon"></i> Recent Calculation Stream
+              </h2>
+            </div>
+            <div id="dashboardHistoryPreview">
+              <!-- Rendered via HistoryManager -->
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- View 2: Standard Calculator -->
+      <section class="view-section" id="viewStandard">
+        <div class="calculator-view-container">
+          <div class="glass-panel calculator-wrapper">
+
+            <!-- Display -->
+            <div class="calculator-display-screen" id="stdDisplayScreen">
+              <div class="calc-display-top">
+                <span class="mode-tag">STANDARD</span>
+                <span class="memory-indicator" id="stdMemoryIndicator">M</span>
+              </div>
+              <div class="calc-expression" id="stdExpressionDisplay"></div>
+              <div class="calc-result" id="stdResultDisplay">0</div>
+            </div>
+
+            <!-- Memory Control Bar -->
+            <div class="calc-memory-bar">
+              <button class="mem-btn" data-action="mc">MC</button>
+              <button class="mem-btn" data-action="mr">MR</button>
+              <button class="mem-btn" data-action="m+">M+</button>
+              <button class="mem-btn" data-action="m-">M-</button>
+            </div>
+
+            <!-- Keypad -->
+            <div class="calculator-keypad" id="stdKeypad">
+              <button class="key-btn clear-key" data-key="AC">AC</button>
+              <button class="key-btn clear-key" data-key="C">C</button>
+              <button class="key-btn op-key" data-key="BACKSPACE"><i class="fa-solid fa-backspace"></i></button>
+              <button class="key-btn op-key" data-key="/">÷</button>
+
+              <button class="key-btn" data-key="7">7</button>
+              <button class="key-btn" data-key="8">8</button>
+              <button class="key-btn" data-key="9">9</button>
+              <button class="key-btn op-key" data-key="*">×</button>
+
+              <button class="key-btn" data-key="4">4</button>
+              <button class="key-btn" data-key="5">5</button>
+              <button class="key-btn" data-key="6">6</button>
+              <button class="key-btn op-key" data-key="-">-</button>
+
+              <button class="key-btn" data-key="1">1</button>
+              <button class="key-btn" data-key="2">2</button>
+              <button class="key-btn" data-key="3">3</button>
+              <button class="key-btn op-key" data-key="+">+</button>
+
+              <button class="key-btn" data-key="±">±</button>
+              <button class="key-btn" data-key="0">0</button>
+              <button class="key-btn" data-key=".">.</button>
+              <button class="key-btn equals-key" data-key="=">=</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Scientific Calculator -->
+      <section class="view-section" id="viewScientific">
+        <div class="scientific-view-container">
+          <div class="glass-panel calculator-wrapper">
+
+            <!-- Display Screen -->
+            <div class="calculator-display-screen" id="sciDisplayScreen">
+              <div class="calc-display-top">
+                <span class="mode-tag" id="sciAngleModeTag">DEG</span>
+                <span class="memory-indicator" id="sciMemoryIndicator">M</span>
+              </div>
+              <div class="calc-expression" id="sciExpressionDisplay"></div>
+              <div class="calc-result" id="sciResultDisplay">0</div>
+            </div>
+
+            <!-- Scientific Keypad Grid (5 columns) -->
+            <div class="scientific-keypad" id="sciKeypad">
+              <!-- Row 1: Angle & Scientific functions -->
+              <button class="key-btn sci-key" id="angleToggleBtn" data-key="TOGGLE_ANGLE">DEG</button>
+              <button class="key-btn sci-key" data-key="sin">sin</button>
+              <button class="key-btn sci-key" data-key="cos">cos</button>
+              <button class="key-btn sci-key" data-key="tan">tan</button>
+              <button class="key-btn clear-key" data-key="AC">AC</button>
+
+              <!-- Row 2 -->
+              <button class="key-btn sci-key" data-key="asin">asin</button>
+              <button class="key-btn sci-key" data-key="acos">acos</button>
+              <button class="key-btn sci-key" data-key="atan">atan</button>
+              <button class="key-btn sci-key" data-key="(">(</button>
+              <button class="key-btn sci-key" data-key=")">)</button>
+
+              <!-- Row 3 -->
+              <button class="key-btn sci-key" data-key="log">log</button>
+              <button class="key-btn sci-key" data-key="ln">ln</button>
+              <button class="key-btn sci-key" data-key="sqrt">√x</button>
+              <button class="key-btn sci-key" data-key="cbrt">∛x</button>
+              <button class="key-btn op-key" data-key="BACKSPACE"><i class="fa-solid fa-backspace"></i></button>
+
+              <!-- Row 4 -->
+              <button class="key-btn sci-key" data-key="x²">x²</button>
+              <button class="key-btn sci-key" data-key="x³">x³</button>
+              <button class="key-btn sci-key" data-key="^">x^y</button>
+              <button class="key-btn sci-key" data-key="1/x">1/x</button>
+              <button class="key-btn op-key" data-key="/">÷</button>
+
+              <!-- Row 5 -->
+              <button class="key-btn sci-key" data-key="x!">x!</button>
+              <button class="key-btn" data-key="7">7</button>
+              <button class="key-btn" data-key="8">8</button>
+              <button class="key-btn" data-key="9">9</button>
+              <button class="key-btn op-key" data-key="*">×</button>
+
+              <!-- Row 6 -->
+              <button class="key-btn sci-key" data-key="π">π</button>
+              <button class="key-btn" data-key="4">4</button>
+              <button class="key-btn" data-key="5">5</button>
+              <button class="key-btn" data-key="6">6</button>
+              <button class="key-btn op-key" data-key="-">-</button>
+
+              <!-- Row 7 -->
+              <button class="key-btn sci-key" data-key="e">e</button>
+              <button class="key-btn" data-key="1">1</button>
+              <button class="key-btn" data-key="2">2</button>
+              <button class="key-btn" data-key="3">3</button>
+              <button class="key-btn op-key" data-key="+">+</button>
+
+              <!-- Row 8 -->
+              <button class="key-btn sci-key" data-key="φ">φ</button>
+              <button class="key-btn" data-key="±">±</button>
+              <button class="key-btn" data-key="0">0</button>
+              <button class="key-btn" data-key=".">.</button>
+              <button class="key-btn equals-key" data-key="=">=</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Unit Converter -->
+      <section class="view-section" id="viewConverter">
+        <div class="glass-panel converter-card">
+          <h2 class="card-title">
+            <i class="fa-solid fa-arrow-right-arrow-left card-icon"></i> Multi-Unit Converter
+          </h2>
+
+          <div class="converter-field">
+            <label class="converter-label" for="categorySelect">Select Category</label>
+            <select class="converter-select" id="categorySelect">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="converter-group">
+            <div class="converter-field">
+              <label class="converter-label" for="fromValueInput">From</label>
+              <input type="number" class="converter-input" id="fromValueInput" value="1" placeholder="0">
+              <select class="converter-select" id="fromUnitSelect"></select>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <button class="history-action-btn" id="swapUnitsBtn" title="Swap Units" style="width: 44px; height: 44px; font-size: 1.1rem;">
+                <i class="fa-solid fa-right-left"></i>
+              </button>
+            </div>
+
+            <div class="converter-field">
+              <label class="converter-label" for="toValueInput">To</label>
+              <input type="number" class="converter-input" id="toValueInput" value="0" readonly style="background: rgba(255,255,255,0.03);">
+              <select class="converter-select" id="toUnitSelect"></select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: History Log -->
+      <section class="view-section" id="viewHistory">
+        <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <h2 class="card-title">
+              <i class="fa-solid fa-clock-rotate-left card-icon"></i> Complete History Log
+            </h2>
+            <button class="mem-btn" id="clearHistoryBtn" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">
+              <i class="fa-solid fa-trash"></i> Clear History
+            </button>
+          </div>
+
+          <div id="historyListContainer" class="history-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- View 6: Settings -->
+      <section class="view-section" id="viewSettings">
+        <div class="glass-panel settings-card">
+          <h2 class="card-title">
+            <i class="fa-solid fa-gear card-icon"></i> Application Preferences
+          </h2>
+
+          <div class="settings-row">
+            <div class="settings-info">
+              <h3>Decimal Precision</h3>
+              <p>Set max decimals for calculation results</p>
+            </div>
+            <select class="theme-selector-dropdown" id="precisionSelect">
+              <option value="2">2 Decimals</option>
+              <option value="4">4 Decimals</option>
+              <option value="6">6 Decimals</option>
+              <option value="8" selected>8 Decimals</option>
+              <option value="10">10 Decimals</option>
+            </select>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-info">
+              <h3>Key Click Sound Feedback</h3>
+              <p>Play web synth click on key presses</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="soundToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-info">
+              <h3>Clear Storage Data</h3>
+              <p>Reset stored preferences & history</p>
+            </div>
+            <button class="mem-btn" id="resetStorageBtn" style="color: #ef4444;">Reset All Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div>
+        <span>Smart Calculator Pro &copy; 2026</span> &bull; 
+        <span>Status: <strong style="color: var(--accent-tertiary);">Production Active</strong></span>
+      </div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#shortcuts" id="shortcutsBtn">Keyboard Shortcuts</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification Overlay Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Entry Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

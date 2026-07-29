@@ -1,0 +1,147 @@
+/**
+ * Smart Calculator Pro - Theme Architecture
+ * CSS Custom Properties for dynamic theme switching.
+ */
+
+:root {
+  /* Default Dark Glass Theme Tokens */
+  --bg-gradient-1: #0f172a;
+  --bg-gradient-2: #1e1b4b;
+  --bg-gradient-3: #31104b;
+  --bg-mesh-1: rgba(99, 102, 241, 0.25);
+  --bg-mesh-2: rgba(236, 72, 153, 0.2);
+  --bg-mesh-3: rgba(16, 185, 129, 0.15);
+
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.09);
+  --glass-bg-active: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-glow: rgba(129, 140, 248, 0.4);
+
+  --card-glass: rgba(15, 23, 42, 0.65);
+  --sidebar-glass: rgba(15, 23, 42, 0.75);
+  --header-glass: rgba(15, 23, 42, 0.60);
+  --footer-glass: rgba(15, 23, 42, 0.50);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-accent: #818cf8;
+
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #4f46e5;
+  --accent-secondary: #ec4899;
+  --accent-tertiary: #10b981;
+
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  --blur-amount: 16px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 24px;
+
+  --font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-speed: 0.3s;
+}
+
+/* Light Glass Theme */
+[data-theme="light"] {
+  --bg-gradient-1: #e0e7ff;
+  --bg-gradient-2: #f3e8ff;
+  --bg-gradient-3: #fce7f3;
+  --bg-mesh-1: rgba(99, 102, 241, 0.15);
+  --bg-mesh-2: rgba(236, 72, 153, 0.12);
+  --bg-mesh-3: rgba(59, 130, 246, 0.12);
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-hover: rgba(255, 255, 255, 0.75);
+  --glass-bg-active: rgba(255, 255, 255, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-glow: rgba(99, 102, 241, 0.5);
+
+  --card-glass: rgba(255, 255, 255, 0.70);
+  --sidebar-glass: rgba(255, 255, 255, 0.80);
+  --header-glass: rgba(255, 255, 255, 0.65);
+  --footer-glass: rgba(255, 255, 255, 0.60);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-accent: #4f46e5;
+
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-secondary: #db2777;
+  --accent-tertiary: #059669;
+
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+}
+
+/* Neon Cyberpunk Theme */
+[data-theme="neon"] {
+  --bg-gradient-1: #050515;
+  --bg-gradient-2: #0d0221;
+  --bg-gradient-3: #1a002c;
+  --bg-mesh-1: rgba(0, 240, 255, 0.3);
+  --bg-mesh-2: rgba(255, 0, 127, 0.25);
+  --bg-mesh-3: rgba(112, 0, 255, 0.2);
+
+  --glass-bg: rgba(13, 2, 33, 0.55);
+  --glass-bg-hover: rgba(0, 240, 255, 0.15);
+  --glass-bg-active: rgba(255, 0, 127, 0.25);
+  --glass-border: rgba(0, 240, 255, 0.3);
+  --glass-border-glow: rgba(0, 240, 255, 0.8);
+
+  --card-glass: rgba(13, 2, 33, 0.8);
+  --sidebar-glass: rgba(5, 5, 21, 0.9);
+  --header-glass: rgba(5, 5, 21, 0.8);
+  --footer-glass: rgba(5, 5, 21, 0.85);
+
+  --text-primary: #00f0ff;
+  --text-secondary: #ff77bc;
+  --text-muted: #8b5cf6;
+  --text-accent: #ff007f;
+
+  --accent-primary: #00f0ff;
+  --accent-primary-hover: #00c4d4;
+  --accent-secondary: #ff007f;
+  --accent-tertiary: #a855f7;
+
+  --glass-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.2);
+}
+
+/* Midnight OLED Glass Theme */
+[data-theme="midnight"] {
+  --bg-gradient-1: #000000;
+  --bg-gradient-2: #09090b;
+  --bg-gradient-3: #18181b;
+  --bg-mesh-1: rgba(255, 255, 255, 0.05);
+  --bg-mesh-2: rgba(161, 161, 170, 0.05);
+  --bg-mesh-3: rgba(82, 82, 91, 0.08);
+
+  --glass-bg: rgba(24, 24, 27, 0.6);
+  --glass-bg-hover: rgba(39, 39, 42, 0.8);
+  --glass-bg-active: rgba(63, 63, 70, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-glow: rgba(255, 255, 255, 0.4);
+
+  --card-glass: rgba(9, 9, 11, 0.85);
+  --sidebar-glass: rgba(0, 0, 0, 0.9);
+  --header-glass: rgba(9, 9, 11, 0.8);
+  --footer-glass: rgba(0, 0, 0, 0.85);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-accent: #e4e4e7;
+
+  --accent-primary: #3f3f46;
+  --accent-primary-hover: #52525b;
+  --accent-secondary: #71717a;
+  --accent-tertiary: #a1a1aa;
+
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
