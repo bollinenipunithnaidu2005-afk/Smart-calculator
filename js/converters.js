@@ -1,6 +1,5 @@
 /**
- * Smart Calculator Pro - Comprehensive Multi-Unit & Currency Converter Engine
- * Converts between metric, imperial, temperature, area, volume, and currency units.
+ * Smart Calculator Pro - Comprehensive Multi-Unit, Currency, Base & Financial Engine
  */
 
 export class ConverterEngine {
@@ -93,7 +92,6 @@ export class ConverterEngine {
     const catObj = this.categories[category];
     if (!catObj) return value;
 
-    // Handle custom temperature logic
     if (category === 'temperature') {
       return this.convertTemperature(value, fromUnit, toUnit);
     }
@@ -104,34 +102,114 @@ export class ConverterEngine {
 
     if (!fromFactor || !toFactor) return value;
 
-    // Convert value to base unit, then convert from base unit to target
     const baseValue = value * fromFactor;
     return baseValue / toFactor;
   }
 
   /**
    * Temperature conversion logic
-   * @private
    */
   convertTemperature(value, from, to) {
     if (from === to) return value;
-
-    // Convert to Celsius first
     let celsius = value;
     if (from === 'F') celsius = (value - 32) * (5 / 9);
     if (from === 'K') celsius = value - 273.15;
 
-    // Convert Celsius to target
     if (to === 'C') return celsius;
     if (to === 'F') return (celsius * (9 / 5)) + 32;
     if (to === 'K') return celsius + 273.15;
-
     return value;
   }
 
   /**
+   * Base / N-ary Number System Converter (Decimal, Binary, Hex, Octal)
+   * @param {string} value 
+   * @param {string} fromBase 'DEC' | 'BIN' | 'HEX' | 'OCT'
+   * @param {string} toBase 'DEC' | 'BIN' | 'HEX' | 'OCT'
+   * @returns {string}
+   */
+  convertBase(value, fromBase, toBase) {
+    if (!value || value === '') return '0';
+
+    let decimalVal = 0;
+
+    try {
+      if (fromBase === 'DEC') decimalVal = parseInt(value, 10);
+      else if (fromBase === 'BIN') decimalVal = parseInt(value, 2);
+      else if (fromBase === 'HEX') decimalVal = parseInt(value, 16);
+      else if (fromBase === 'OCT') decimalVal = parseInt(value, 8);
+
+      if (isNaN(decimalVal)) return 'Invalid Input';
+
+      if (toBase === 'DEC') return decimalVal.toString(10);
+      if (toBase === 'BIN') return decimalVal.toString(2);
+      if (toBase === 'HEX') return decimalVal.toString(16).toUpperCase();
+      if (toBase === 'OCT') return decimalVal.toString(8);
+
+    } catch (e) {
+      return 'Error';
+    }
+
+    return '0';
+  }
+
+  /**
+   * Financial Loan & Mortgage Calculation Engine
+   * @param {number} principal Principal loan amount
+   * @param {number} annualRate Annual interest rate (%)
+   * @param {number} termYears Term length in years
+   * @returns {Object} { monthlyPayment, totalPayment, totalInterest }
+   */
+  calculateLoan(principal, annualRate, termYears) {
+    if (!principal || !annualRate || !termYears || principal <= 0 || termYears <= 0) {
+      return { monthlyPayment: 0, totalPayment: 0, totalInterest: 0 };
+    }
+
+    const monthlyRate = (annualRate / 100) / 12;
+    const totalPayments = termYears * 12;
+
+    let monthlyPayment = 0;
+    if (monthlyRate === 0) {
+      monthlyPayment = principal / totalPayments;
+    } else {
+      monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) /
+                       (Math.pow(1 + monthlyRate, totalPayments) - 1);
+    }
+
+    const totalPayment = monthlyPayment * totalPayments;
+    const totalInterest = totalPayment - principal;
+
+    return {
+      monthlyPayment: Number(monthlyPayment.toFixed(2)),
+      totalPayment: Number(totalPayment.toFixed(2)),
+      totalInterest: Number(totalInterest.toFixed(2))
+    };
+  }
+
+  /**
+   * Health & BMI Calculator Engine
+   * @param {number} weightKg Weight in Kilograms
+   * @param {number} heightCm Height in Centimeters
+   * @returns {Object} { bmi, category }
+   */
+  calculateBMI(weightKg, heightCm) {
+    if (!weightKg || !heightCm || heightCm <= 0) return { bmi: 0, category: 'Invalid' };
+    const heightM = heightCm / 100;
+    const bmi = weightKg / (heightM * heightM);
+
+    let category = 'Normal Weight';
+    if (bmi < 18.5) category = 'Underweight';
+    else if (bmi >= 25 && bmi < 29.9) category = 'Overweight';
+    else if (bmi >= 30) category = 'Obese';
+
+    return {
+      bmi: Number(bmi.toFixed(1)),
+      category: category
+    };
+  }
+
+  /**
    * Get list of categories
-   * @returns {Array<Object>}
    */
   getCategories() {
     return Object.keys(this.categories).map((key) => ({
@@ -141,14 +219,11 @@ export class ConverterEngine {
   }
 
   /**
-   * Get units map for a category
-   * @param {string} category 
-   * @returns {Array<Object>}
+   * Get units map for category
    */
   getCategoryUnits(category) {
     const catObj = this.categories[category];
     if (!catObj) return [];
-
     return Object.keys(catObj.units).map((unitKey) => ({
       id: unitKey,
       name: catObj.units[unitKey].name
